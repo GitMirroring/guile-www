@@ -1,5 +1,11 @@
 2017-05-11  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[dist] Create .lz tarball instead of .xz on "make dist".
+
+	* configure.ac (AM_INIT_AUTOMAKE): Replace ‘dist-xz’ w/ ‘dist-lzip’.
+
+2017-05-11  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[build] Respect configure time ‘GUILE’ value.
 
 	This requires Guile-BAUX snuggle.m4 serial 14 or later.

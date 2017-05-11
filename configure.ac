@@ -22,7 +22,7 @@ dnl along with Guile-WWW.  If not, see <http://www.gnu.org/licenses/>.
 
 AC_INIT([Guile-WWW],[2.39],[guile-user@gnu.org])
 AC_CONFIG_AUX_DIR([build-aux])
-AM_INIT_AUTOMAKE([1.12.2 gnu no-dist-gzip dist-xz serial-tests])
+AM_INIT_AUTOMAKE([1.12.2 gnu no-dist-gzip dist-lzip serial-tests])
 
 SNUGGLE_PROGS
 
