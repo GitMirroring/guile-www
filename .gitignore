@@ -15,6 +15,7 @@ Makefile.in
 
 /build-aux/guile-baux.state
 /build-aux/guile.m4
+/build-aux/gx
 /build-aux/install-sh
 /build-aux/mdate-sh
 /build-aux/missing

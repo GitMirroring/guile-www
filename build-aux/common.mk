@@ -19,7 +19,7 @@
 
 # Guile-BAUX support.
 
-gx = $(top_srcdir)/build-aux/guile-baux/gbaux-do
+gx = $(top_builddir)/build-aux/gx
 
 # Automake doesn't do wildcards (info "(automake) Wildcards"),
 # so we list all the filename stems here, separated by directory.

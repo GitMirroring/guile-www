@@ -1,0 +1,4 @@
+#!/bin/sh
+GUILE='@GUILE@'
+export GUILE
+exec @abs_top_srcdir@/build-aux/guile-baux/gbaux-do "$@"

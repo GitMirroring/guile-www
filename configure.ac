@@ -68,6 +68,7 @@ AC_CONFIG_FILES([
 ])
 
 AC_DEFUN([CONFIG_SCRIPT],[AC_CONFIG_FILES([$1],[chmod +x $1])])
+CONFIG_SCRIPT([build-aux/gx])
 CONFIG_SCRIPT([examples/id.cgi])
 CONFIG_SCRIPT([examples/wily-guile])
 CONFIG_SCRIPT([v/v])

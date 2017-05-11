@@ -30,7 +30,7 @@ Installation
 	individually, then all together (sumo), then does some specific
 	tests to make sure things are somewhat ok.  Influential variables:
 
-	  GUILE           -- the interpreter to use [guile]
+	  GUILE           -- interpreter prog [$GUILE per configure script]
 	  DEBUG           -- if "1", display progress information,
 			     and invoke guile with option ‘--debug’
 	  VERBOSE         -- if "1", set ‘%load-verbosely’, and

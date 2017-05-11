@@ -1,3 +1,13 @@
+2017-05-11  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[build] Respect configure time ‘GUILE’ value.
+
+	This requires Guile-BAUX snuggle.m4 serial 14 or later.
+
+	* build-aux/gx.in: New file.
+	* configure.ac (build-aux/gx): New CONFIG_SCRIPT.
+	* build-aux/common.mk (gx): Use ‘$(top_builddir)/build-aux/gx’.
+
 2015-02-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Release: 2.39
