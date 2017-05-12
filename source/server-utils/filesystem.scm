@@ -25,7 +25,9 @@
   #:export (access-forbidden?-proc
             cleanup-filename
             upath->filename-proc
-            filename->content-type)
+            filename->content-type
+            default-text-charset
+            fully-specified)
   #:use-module ((srfi srfi-2) #:select (and-let*))
   #:use-module ((srfi srfi-13) #:select (string=
                                          (substring/shared . subs)
@@ -182,5 +184,63 @@
                             (car mt)
                             mt)))
       default))
+
+;; The encoding name (a string) for @code{text/*} MIME types.
+;; Its initial value is @samp{ISO-8859-1}.
+;;
+;;-category: fluid
+;;
+(define default-text-charset (let ((f (make-fluid)))
+                               (fluid-set! f "ISO-8859-1")
+                               f))
+
+;; If @var{mime-type} (a string) starts with @samp{text/},
+;; return a plist that decorates the basic @var{mime-type} with
+;; attribute @code{charset} with value taken from the
+;; fluid @code{default-text-charset}.
+;; The plist contents depend on @var{lead} (a symbol):
+;;
+;; @table @asis
+;; @item @code{type}
+;; The plist has two keys, @code{type} and @code{charset}.
+;;
+;; @example
+;; (fully-specified 'type "text/plain")
+;; @result{} (type "text/plain" charset "UTF-8")
+;; @end example
+;;
+;; @item anything else
+;; The plist has one key, @var{lead}, and one value, a string
+;; combining @var{mime-type} with the @code{charset} attribute.
+;;
+;; @example
+;; (fully-specified 'Content-Type "text/html")
+;; @result{} (Content-Type "text/html;charset=UTF-8")
+;; @end example
+;; @end table
+;;
+;; If @var{mime-type} does not start with @samp{text/},
+;; behave exactly like @code{list}, i.e., return a plist
+;; with one key, @var{lead}, and one value, @var{mime-type}.
+;;
+;; @example
+;; (fully-specified 'type "image/jpeg")
+;; @result{} (type "image/jpeg")
+;;
+;; (fully-specified 'Content-Type "image/jpeg")
+;; @result{} (Content-Type "image/jpeg")
+;; @end example
+;;
+(define (fully-specified lead mime-type)
+  (cond ((string-prefix? "text/" mime-type)
+         (let ((tcs (fluid-ref default-text-charset)))
+           (case lead
+             ((type) (list
+                      lead mime-type
+                      'charset tcs))
+             (else (list
+                    lead (string-append mime-type ";charset=" tcs))))))
+        (else (list
+               lead mime-type))))
 
 ;;; (www server-utils filesystem) ends here

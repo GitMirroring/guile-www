@@ -37,7 +37,8 @@ explicit = \
  x200 \
  x210 \
  x300 \
- x310
+ x310 \
+ x400
 
 TESTS += $(explicit)
 

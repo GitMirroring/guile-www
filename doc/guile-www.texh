@@ -561,7 +561,21 @@ string lengths.
 
 @tsin i upath->filename-proc
 
+@heading MIME type
+
+Additionally, the following procedures and fluid are designed
+to work with the ``MIME type'' of a file (in a filesystem).
+Typically, you use @code{filename->content-type} to get the
+raw MIME type (@pxref{mime-types}) and then @code{fully-specified}
+to structure it (possibly with additional charset info) into
+either an HTTP response header or an HTML element attribute.
+
 @tsin i filename->content-type
+
+@tsin i default-text-charset
+
+@tsin i fully-specified
+
 
 @c ---------------------------------------------------------------------------
 @node                      cgi-prep

@@ -1,5 +1,15 @@
 2017-05-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[filesystem] Add MIME-type ‘text/*’ elaboration facility.
+
+	* doc/guile-www.texh (filesystem): Add @heading "Mime type"
+	and an intro blurb prior to ‘filename->content-type’;
+	add @tsin for ‘default-text-charset’, ‘fully-specified’.
+	* v/x400: New file.
+	* v/Makefile.am (explicit): Add x400.
+
+2017-05-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[v] Add support for ‘make describe’.
 
 	* v/Makefile.am (describe): New target.

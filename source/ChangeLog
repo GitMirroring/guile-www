@@ -1,3 +1,11 @@
+2017-05-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[filesystem] Add MIME-type ‘text/*’ elaboration facility.
+
+	* server-utils/filesystem.scm
+	(default-text-charset): New fluid, exported.
+	(fully-specified): New proc, exported.
+
 2017-02-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[slog] Import SRFI 13 ‘string-index’ for pre-1.8 Guile.
