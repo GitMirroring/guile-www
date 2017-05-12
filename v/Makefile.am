@@ -108,4 +108,14 @@ clean-local:
 installcheck-local:
 	$(MAKE) check prefix='$(prefix)'
 
+describe:
+	@ for f in $(TESTS) ; do				\
+	  printf '%s: ' $$f ;					\
+	  case $$f in						\
+	    x000) echo 'load all (www *) modules' ;;		\
+	    x0*) sed 's/.*((/load module (/;s/).*/)/' $$f ;;	\
+	    *) sed 's/.* --- //;1q' $$f ;;			\
+	  esac ;						\
+	done
+
 ## Makefile.am ends here
