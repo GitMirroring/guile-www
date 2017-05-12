@@ -9,6 +9,7 @@ Welcome!
 	  NEWS		-- list of user visible changes
 	  ChangeLog	-- detailed list of changes
 	  source/	-- the Guile Scheme modules
+	  v/		-- testing (validation)
 	  doc/		-- guile-www.info and texinfo source
 	  contrib/	-- contributions
 	  examples/	-- using the modules
