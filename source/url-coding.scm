@@ -193,6 +193,7 @@
 ;; @example
 ;; (url-coding:encode "/foo/bar/baz" '())
 ;; @result{} "/foo/bar/baz"
+;;
 ;; (url-coding:encode "/foo/bar/baz" '(#\/ #\b))
 ;; @result{} "%2ffoo%2f%62ar%2f%62az"
 ;; @end example

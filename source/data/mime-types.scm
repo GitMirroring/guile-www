@@ -99,7 +99,9 @@
 ;;
 ;; @itemize
 ;; @item Blank lines and lines beginning with @samp{#} are ignored.
+;;
 ;; @item Lines of the format @var{mime-type} (only one symbol) are ignored.
+;;
 ;; @item Otherwise, the line is expected to be in the format
 ;; @code{@var{mime-type} @var{extension} @var{extension}@dots{}},
 ;; that is, at least one @var{extension} must be present.  Each

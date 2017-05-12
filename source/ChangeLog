@@ -1,5 +1,15 @@
 2017-05-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Add blank lines.
+
+	* data/mime-types.scm
+	(put-mime-types-from-file!): ...in pre-form doc-comment.
+	* http.scm (receive-response): Likewise.
+	* server-utils/form-2-form.scm (parse-form): Likewise.
+	* url-coding.scm (url-coding:encode): Likewise.
+
+2017-05-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[filesystem] Add MIME-type ‘text/*’ elaboration facility.
 
 	* server-utils/filesystem.scm

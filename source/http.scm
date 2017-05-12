@@ -321,14 +321,18 @@
 ;; that its returned values may influence the body processing.
 ;;
 ;; @var{hget} is a procedure that takes one arg @var{sel}.
+;;
 ;; @table @asis
 ;; @item @code{#f}
 ;; Return the headers (alist).
+;;
 ;; @item @code{#t}
 ;; Return the name normalization procedure
 ;; (involving @var{s2s}, described above).
+;;
 ;; @item @var{string}
 ;; Normalize it; return the associated header value.
+;;
 ;; @item @var{symbol}
 ;; Return the associated header value.
 ;; @end table
@@ -350,12 +354,15 @@
 ;; @table @code
 ;; @item (mkx @var{len})
 ;; Create and return a container capable of holding @var{len} bytes.
+;;
 ;; @item (r! @var{x} @var{sock})
 ;; Fill @var{x}, reading from @var{sock}.
 ;; Return the number of bytes read (positive integer), or zero on EOF.
+;;
 ;; @item (cat-r @var{list})
 ;; Return a new container formed by reversing @var{list}
 ;; and concatenating its elements.
+;;
 ;; @item (subseq @var{x} @var{len})
 ;; Return a new container that holds the first @var{len}
 ;; bytes of container @var{x}.

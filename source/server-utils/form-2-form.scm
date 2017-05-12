@@ -70,12 +70,15 @@
 ;; @table @var
 ;; @item filename
 ;; A string, or @code{#f}.
+;;
 ;; @item type
 ;; A string representing the MIME type of the uploaded file.
+;;
 ;; @item raw-headers
 ;; A string, including all eol @sc{crlf} chars.
 ;; Incidentally, the @var{type} should be
 ;; (redundantly) visible in one of the headers.
+;;
 ;; @item squeeze
 ;; A procedure that takes one arg @var{abr} (standing for access byte
 ;; range).  If @var{abr} is @code{#f}, then internal references to the
