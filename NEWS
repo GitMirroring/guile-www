@@ -2,6 +2,76 @@ NEWS for Guile-WWW
 See the end for copying conditions.
 
 
+- 2.40 | 2017-05-15
+
+  - distribution now ‘.tar.lz’
+
+    If you have GNU tar, you can use "tar xf" and it will DTRT.
+    If not, you can use "lzip -dc TARBALL | tar xf -" to unpack.
+
+  - configure DTRT w/ ‘GUILE’, ‘GUILE_CONFIG’, ‘GUILE_TOOLS’
+
+    The configure script now recognizes, remembers and propagates
+    through the build system, the vars ‘GUILE’, ‘GUILE_CONFIG’ and
+    ‘GUILE_TOOLS’, expressed either as an env var:
+
+     GUILE='guile-2.0 --no-auto-compile'
+     export GUILE
+     ./configure
+
+    or (preferably) as an arg to configure:
+
+     ./configure GUILE='guile-2.0 --no-auto-compile'
+
+    As shown here, the var value need not be an absolute filename
+    (although that doesn't hurt), and can include options.
+
+    If your system has multiple Guile interpreters installed, to
+    avoid horrible confusion, it's probably a good idea to specify
+    either all three vars together, or none of them.
+
+  - new support for ‘make describe’
+
+    See (new) file ‘v/README’ for details.
+
+  - new facility to elaborate ‘text/*’ MIME type
+
+    Module ‘(www server-utils filesystem)’ now provides fluid
+    ‘default-text-charset’ and proc ‘fully-specified’.  You can use
+    these to elaborate a naked ‘text/*’ MIME type w/ charset info.
+    For example:
+
+     (with-fluids ((default-text-charset "UTF-8"))
+       (list (fully-specified 'type "image/jpeg")
+             (fully-specified 'type "text/plain")
+             (fully-specified 'Content-Type "text/plain")))
+     =>
+     ((type "image/jpeg")
+      (type "text/plain" charset "UTF-8")
+      (Content-Type "text/plain;charset=UTF-8"))
+
+    This facility is in module ‘(www server-utils filesystem)’
+    rather than module ‘(www data mime-types)’ to keep it near
+    ‘filename->content-type’.
+
+  - portability tweaks
+
+    Both forward and backward in time, we slog.
+
+  - documentation more spacious
+
+    For improved readability, the Info format of the documentation
+    now sports thirteen more blank lines than before.
+
+  - bootstrap tools
+    - upgraded
+      - GNU Texinfo 6.3
+      - Guile-BAUX 20170509.0757.4f8084b
+    - as before
+      - GNU Autoconf 2.69
+      - GNU Automake 1.15
+
+
 - 2.39 | 2015-02-22
 
   - doc fix: spell "incompatibility" correctly!
@@ -668,7 +738,7 @@ See the end for copying conditions.
 
 
 
-Copyright (C) 2010, 2011, 2012, 2013, 2014, 2015 Thien-Thi Nguyen
+Copyright (C) 2010, 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 
 Copying and distribution of this file, with or without modification,
 are permitted provided the copyright notice and this notice are preserved.

@@ -1,5 +1,9 @@
 2017-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Release: 2.40
+
+2017-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[slog] Move ‘cond-expand’ to top-level.
 
 	This is a refinement of 2014-10-03, "Work around
