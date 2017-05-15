@@ -1,6 +1,6 @@
 ;;; (www url-coding) --- URL character coding (decode/encode)
 
-;; Copyright (C) 2009, 2012, 2013, 2014 Thien-Thi Nguyen
+;; Copyright (C) 2009, 2012, 2013, 2014, 2017 Thien-Thi Nguyen
 ;; Copyright (C) 2004, 2005, 2007 Free Software Foundation, Inc.
 ;;
 ;; This file is part of Guile-WWW.
@@ -40,7 +40,7 @@
                                          char-set:ascii
                                          char-set:letter+digit)))
 
- 
+
 ;;; These three are from Guile-BAUX: (info "(guile-baux) bv")
 
 (define make-bv

@@ -1,6 +1,6 @@
 ;;; (www data mime-types) --- Maintain a hash table of MIME types
 
-;; Copyright (C) 2009 Thien-Thi Nguyen
+;; Copyright (C) 2009, 2017 Thien-Thi Nguyen
 ;;
 ;; This file is part of Guile-WWW.
 ;;

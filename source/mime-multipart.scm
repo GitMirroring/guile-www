@@ -1,6 +1,6 @@
 ;;; (www mime-multipart)
 
-;; Copyright (C) 2013 Thien-Thi Nguyen
+;; Copyright (C) 2013, 2017 Thien-Thi Nguyen
 ;;
 ;; This file is part of Guile-WWW.
 ;;
