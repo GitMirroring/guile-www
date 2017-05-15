@@ -36,13 +36,20 @@
                                         u8vector-length
                                         u8vector-ref)))
 
+(define call-with-ignored-port-encoding
+  (cond-expand
+   (guile-2
+    (lambda (thunk)
+      (with-fluids ((%default-port-encoding #f))
+        (thunk))))
+   (else
+    (lambda (thunk)
+      (thunk)))))
+
 (define-macro (ignore-default-port-encoding . body)
-  `(cond-expand
-    (guile-2
-     (with-fluids ((%default-port-encoding #f))
-       ,@body))
-    (else
-     ,@body)))
+  `(call-with-ignored-port-encoding
+    (lambda ()
+      ,@body)))
 
 (define (interesting buf boundary)
   (set! boundary (string-append "--" boundary))

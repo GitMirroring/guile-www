@@ -1,3 +1,15 @@
+2017-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[slog] Move ‘cond-expand’ to top-level.
+
+	This is a refinement of 2014-10-03, "Work around
+	Guile 2.0.x ‘%default-port-encoding’ weirdness".
+
+	Guile 1.4.x cannot handle ‘cond-expand’ as ‘define-macro’ body.
+
+	* mime-multipart.scm (call-with-ignored-port-encoding): New proc.
+	(ignore-default-port-encoding): Use ‘call-with-ignored-port-encoding’.
+
 2017-05-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Add blank lines.
