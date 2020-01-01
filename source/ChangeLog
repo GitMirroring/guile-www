@@ -1,3 +1,13 @@
+2020-01-01  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[slog] Define record type before "first use".
+
+	This is marked "slog" because previous versions of
+	Guile (prior to 2) were not so topologically anal.
+
+	* server-utils/parse-request.scm (request):
+	Move this record type definition prior to ‘receive-request’.
+
 2017-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Release: 2.40

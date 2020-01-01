@@ -47,35 +47,6 @@
     (let-values (((headers get-body) (read-headers/get-body port s2s)))
       (values method upath pvers headers get-body))))
 
-(define PV-RX (make-regexp "HTTP/([0-9]+)[.]([0-9]+)"))
-
-;; Return a request object read from @var{port}.
-;; Use @var{s2s} (defaults to @code{string-titlecase}) to normalize
-;; the header names.
-;; With @code{#:s2s string-downcase}, for instance, you would
-;; see @code{(host . "example.com")} in the @code{headers} field
-;; of the request object.
-;;
-;; Keyword arg @var{style} is an object specifying the syntax of the
-;; initial (non-body) portion.  By default, @var{parse} expects a normal
-;; HTTP 1.1 request message as per RFC 2616.
-;;
-(define* (receive-request port #:key (s2s string-titlecase) (style #f))
-  (let ((rd-req (or (and style (vector-ref style 0))
-                    read-request)))
-    (let-values (((method upath pvers headers get-body) (rd-req port s2s)))
-      (make-request (string->symbol method)
-                    upath
-                    (cond ((regexp-exec PV-RX pvers)
-                           => (lambda (m)
-                                (define (num n)
-                                  (string->number (match:substring m n)))
-                                (cons (num 1) (num 2))))
-                          (else
-                           '(1 . 0)))
-                    headers
-                    get-body))))
-
 ;; A request object has five fields.
 ;;
 ;; @table @code
@@ -127,6 +98,35 @@
 ;; @deffnx {Procedure} request-body req
 ;; Return the respective field of request object @var{req}.
 ;; @end deffn
+
+(define PV-RX (make-regexp "HTTP/([0-9]+)[.]([0-9]+)"))
+
+;; Return a request object read from @var{port}.
+;; Use @var{s2s} (defaults to @code{string-titlecase}) to normalize
+;; the header names.
+;; With @code{#:s2s string-downcase}, for instance, you would
+;; see @code{(host . "example.com")} in the @code{headers} field
+;; of the request object.
+;;
+;; Keyword arg @var{style} is an object specifying the syntax of the
+;; initial (non-body) portion.  By default, @var{parse} expects a normal
+;; HTTP 1.1 request message as per RFC 2616.
+;;
+(define* (receive-request port #:key (s2s string-titlecase) (style #f))
+  (let ((rd-req (or (and style (vector-ref style 0))
+                    read-request)))
+    (let-values (((method upath pvers headers get-body) (rd-req port s2s)))
+      (make-request (string->symbol method)
+                    upath
+                    (cond ((regexp-exec PV-RX pvers)
+                           => (lambda (m)
+                                (define (num n)
+                                  (string->number (match:substring m n)))
+                                (cons (num 1) (num 2))))
+                          (else
+                           '(1 . 0)))
+                    headers
+                    get-body))))
 
 (define-macro (false-if-eof . body)
   `(catch 'unexpected-eof
