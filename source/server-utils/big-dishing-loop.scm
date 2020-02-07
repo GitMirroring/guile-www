@@ -313,7 +313,11 @@
                                (let ((addr (sockaddr:addr sock))
                                      (port (sockaddr:port sock)))
                                  (simple-format #f "~A:~A"
-                                                (inet-ntoa addr)
+                                                (cond-expand
+                                                 (guile-2
+                                                  (inet-ntop AF_INET addr))
+                                                 (else
+                                                  (inet-ntoa addr)))
                                                 port)))
                               ((= PF_UNIX fam)
                                (let ((fn (sockaddr:path sock)))
