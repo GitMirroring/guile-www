@@ -1,3 +1,10 @@
+2020-10-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[slog] Add abstraction: ntop
+
+	* server-utils/log.scm (ntop): New proc.
+	(string<-sockaddr): Use it.
+
 2020-02-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[slog] Use ‘inet-ntop’ for Guile 2.

@@ -27,6 +27,12 @@
 (define (fs s . args)
   (apply simple-format #f s args))
 
+(define ntop
+  (cond-expand
+   (guile-2 inet-ntop)
+   (else (lambda (family-ignored addr)
+           (inet-ntoa addr)))))
+
 ;; Return a string describing the @code{AF_INET} or @code{AF_UNIX}
 ;; socket address object @var{saddr}.  This is typically found as
 ;; the @sc{cdr} of the @var{accept} return value.
@@ -51,7 +57,7 @@
           ((= AF_INET fam)
            (let ((addr (sockaddr:addr saddr))
                  (port (sockaddr:port saddr)))
-             (fs "~A:~A" (inet-ntoa addr) port)))
+             (fs "~A:~A" (ntop fam addr) port)))
           (else
            (object->string saddr)))))
 
