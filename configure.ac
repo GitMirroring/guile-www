@@ -24,6 +24,10 @@ AC_INIT([Guile-WWW],[2.41],[guile-user@gnu.org])
 AC_CONFIG_AUX_DIR([build-aux])
 AM_INIT_AUTOMAKE([1.12.2 gnu no-dist-gzip dist-lzip serial-tests])
 
+# Make sure configuration doesn't auto-compile anything.
+GUILE_AUTO_COMPILE=0
+export GUILE_AUTO_COMPILE
+
 SNUGGLE_PROGS
 
 SNUGGLE_GUILE_TOOLS_EXISTSP([gwww_cv_mkpimmc],[mkpimmc])

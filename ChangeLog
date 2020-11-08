@@ -1,3 +1,9 @@
+2020-11-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[build] Suppress Guile "auto-compilation".
+
+	* configure.ac: Set GUILE_AUTO_COMPILE; export it.
+
 2020-10-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Release: 2.41
