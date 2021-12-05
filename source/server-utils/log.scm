@@ -95,7 +95,9 @@
                                  gmtime?
                                  (stamp-format "%Y-%m-%d:%H:%M:%S %Z")
                                  method-pair?)
-  (setvbuf port _IOLBF)
+  (setvbuf port (cond-expand
+                 (guile-2.2 'line)
+                 (else _IOLBF)))
   (let* ((rep (if gmtime? gmtime localtime))
          (meth (if method-pair? car identity))
          (vers (if method-pair?

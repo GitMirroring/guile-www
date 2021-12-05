@@ -1,3 +1,10 @@
+2021-12-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[slog] Handle Guile 2.2 ‘setvbuf’ arg particularity.
+
+	* server-utils/log.scm (log-http-response-proc):
+	For Guile 2.2+, use symbol ‘line’ to ‘setvbuf’.
+
 2020-10-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Release: 2.41
