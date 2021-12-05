@@ -32,6 +32,7 @@ Makefile.in
 /build-aux/guile-baux/read-string.scm
 /build-aux/guile-baux/re-prefixed-site-dirs
 /build-aux/guile-baux/scheme-scanner.scm
+/build-aux/guile-baux/setvbuf-arg.scm
 /build-aux/guile-baux/stemname.scm
 /build-aux/guile-baux/temporary-file.scm
 /build-aux/guile-baux/ts-base.scm
