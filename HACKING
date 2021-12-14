@@ -70,7 +70,8 @@ It lives in the repo but is not included in the distribution.
 *** everything UTF-8
 *** ChangeLog
 ***** ttn-style: TITLE LF LF {BLURB LF LF}* BODY
-***** exclude titles suffixed "; nfc." (no functional change)
+***** punctuation at end of TITLE optional
+***** exclude titles suffixed "; nfc" (no functional change)
 
 * copyright update policy
 *** individual files only on change
