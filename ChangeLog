@@ -1,5 +1,11 @@
 2021-12-14  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Release: 2.42
+
+	* configure.ac (AC_INIT): Bump version to "2.42" for release.
+
+2021-12-14  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[v] Suppress Guile "auto-compilation".
 
 	* v/v.in: Set GUILE_AUTO_COMPILE; export it.
