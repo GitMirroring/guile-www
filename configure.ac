@@ -1,7 +1,7 @@
 dnl configure.ac
 dnl
 dnl Copyright (C) 2008, 2009, 2010, 2011, 2012, 2013,
-dnl    2014, 2015, 2017, 2020 Thien-Thi Nguyen
+dnl    2014, 2015, 2017, 2020, 2021 Thien-Thi Nguyen
 dnl Copyright (C) 2001, 2002, 2003, 2004, 2005,
 dnl    2006, 2007 Free Software Foundation, Inc.
 dnl
