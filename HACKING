@@ -92,4 +92,4 @@ It lives in the repo but is not included in the distribution.
     to be ephemeral, undergoing rebase, amendment, and ultimately removal.
 
 * link definitions
-#+LINK: repo  http://git.savannah.gnu.org/cgit/guile-www.git/commit/?id=
+#+LINK: repo  https://git.savannah.gnu.org/cgit/guile-www.git/commit/?id=

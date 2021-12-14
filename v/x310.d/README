@@ -6,7 +6,7 @@ under the same terms as Guile-WWW.
 Z.txt            -- unicode text with CRLF line endings
 
 serveez-logo.jpg -- from GNU Serveez, scaled down 15x
-                    (http://www.gnu.org/software/serveez/)
+                    (https://www.gnu.org/software/serveez/)
 
 invoke-id.html   -- a ‘form’ with four ‘input’ elements, two
                     file-upload, two text (w/ builtin values)

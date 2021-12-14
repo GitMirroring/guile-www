@@ -16,7 +16,7 @@
 ;; GNU General Public License for more details.
 ;;
 ;; You should have received a copy of the GNU General Public License
-;; along with Guile-WWW.  If not, see <http://www.gnu.org/licenses/>.
+;; along with Guile-WWW.  If not, see <https://www.gnu.org/licenses/>.
 
 (define-module (www server-utils answer)
   #:export (CRLF flat-length fs walk-tree tree-flat-length! string<-tree

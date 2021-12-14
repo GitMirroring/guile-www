@@ -15,7 +15,7 @@
 ;; GNU General Public License for more details.
 ;;
 ;; You should have received a copy of the GNU General Public License
-;; along with Guile-WWW.  If not, see <http://www.gnu.org/licenses/>.
+;; along with Guile-WWW.  If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
 
@@ -63,7 +63,7 @@
       (u8vector-ref buf i))
 
     ;; TODO: Use Boyer-Moore (write if necessary):
-    ;; <http://en.wikipedia.org/wiki/Boyer-Moore_string_search_algorithm>.
+    ;; <https://en.wikipedia.org/wiki/Boyer-Moore_string_search_algorithm>.
 
     (define (find-beg i)
       (and (< i buf-lim)
