@@ -22,6 +22,10 @@ guile="${GUILE-@GUILE@}"
 test x"$DEBUG" = x1 \
     && guile="$guile --debug"
 
+# Make sure testing doesn't auto-compile anything.
+GUILE_AUTO_COMPILE=0
+export GUILE_AUTO_COMPILE
+
 # env override to support "make installcheck"
 test x"$prefix" = x && prefix=`pwd`/.fake
 exec_prefix="@exec_prefix@"
